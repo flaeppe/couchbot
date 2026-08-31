@@ -80,7 +80,10 @@ def start():
     else:
         sys.exit('Conection to the Slack RTM API still fails after several '
                  'retries (check your connection and API token).')
-    bot_id = sc.server.users[0].id
+    server_self = getattr(sc.server, 'self', None)
+    if server_self is None:
+        server_self = sc.server['self']
+    bot_id = getattr(server_self, 'id', None) or server_self['id']
     bot_mention = '<@{}>'.format(bot_id)
     while True:
         rtm = sc.rtm_read()
